@@ -24,7 +24,7 @@ CREATE TABLE IF NOT EXISTS change_requests (
     request_type TEXT NOT NULL,
     request_status TEXT NOT NULL DEFAULT 'waiting'
 );
-
+    
 -- Sample Pilates Classes
 
 INSERT OR IGNORE INTO classes VALUES

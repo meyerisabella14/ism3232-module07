@@ -48,3 +48,24 @@ def test_reject_request(tmp_path):
     assert database.reject_request(db_file, number) == "Request 1 rejected."
     assert database.find_class(db_file, 1)["available_spots"] == 8
     assert database.approve_request(db_file, number) == "Request 1 is already rejected."
+
+
+def test_class_report(tmp_path):
+    db_file = make_db(tmp_path)
+    report = database.class_report(db_file)
+    assert report == [
+        {"class_name": "Infrared Mat Pilates", "total_classes": 2},
+        {"class_name": "Reformer Pilates", "total_classes": 3},
+    ]
+
+
+def test_update_available_spots(tmp_path):
+    db_file = make_db(tmp_path)
+    database.update_available_spots(db_file, 1, 15)
+    assert database.find_class(db_file, 1)["available_spots"] == 15
+
+
+def test_update_leaves_other_classes_unchanged(tmp_path):
+    db_file = make_db(tmp_path)
+    database.update_available_spots(db_file, 1, 15)
+    assert database.find_class(db_file, 2)["available_spots"] == 12

@@ -139,3 +139,26 @@ def reject_request(db_file, number):
     )
 
     return f"Request {number} rejected."
+
+
+def class_report(db_file):
+    """Return a report of all classes with their available spots."""
+    return query_all(
+        db_file,
+        "SELECT class_name, COUNT(*) AS total_classes FROM classes GROUP BY class_name ORDER BY class_name",
+    )
+
+
+def update_available_spots(db_file, class_id, available_spots):
+    """Set how many of one product are in available_spots."""
+    change(
+        db_file,
+        "UPDATE classes SET available_spots = ? WHERE class_id = ?",
+        (available_spots, class_id),
+    )
+
+
+def class_ids(db_file):
+    """Return the IDs of all classes."""
+    rows = query_all(db_file, "SELECT class_id FROM classes ORDER BY class_id")
+    return [row["class_id"] for row in rows]
