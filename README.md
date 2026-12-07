@@ -1,5 +1,5 @@
 # Pilates Studio Support Agent
-
+[![Demo video](https://img.youtube.com/vi/aRGPLs_1IZs/0.jpg)](https://www.youtube.com/watch?v=aRGPLs_1IZs)
 ## What it does
 
 This project is a customer support and management application for a Pilates studio. Bella helps customers check class availability, view membership options, submit booking change requests, and check request statuses. The Staff tab allows employees to approve or reject requests, view class reports, and update available spots.
